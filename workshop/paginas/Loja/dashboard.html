@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Minha Loja</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Dashboard</h1>
+    <nav>
+      <a href="index.html" class="btn">Loja</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="card kpi">
+        <span>Total de Vendas</span>
+        <strong id="kpi-revenue">R$ 0,00</strong>
+      </div>
+      <div class="card kpi">
+        <span>Pedidos</span>
+        <strong id="kpi-orders">0</strong>
+      </div>
+      <div class="card kpi">
+        <span>Itens vendidos</span>
+        <strong id="kpi-items">0</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Itens mais populares</h2>
+      <canvas id="popular-chart" width="1000" height="260" aria-label="Gráfico de itens mais populares" role="img"></canvas>
+      <small style="color: var(--muted); display:block; margin-top:.25rem;">Top 5 por quantidade vendida</small>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Pedidos recentes</h2>
+        <table class="table" id="orders-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data</th>
+              <th>Itens</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="pagination" id="orders-pagination" style="display: none;">
+          <button id="prev-page" class="btn">« Anterior</button>
+          <span id="page-info">Página 1 de 1</span>
+          <button id="next-page" class="btn">Próxima »</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Estoque e produtos</h2>
+        <div id="products-admin" class="stack"></div>
+        <hr />
+        <h3>Adicionar produto</h3>
+        <form id="add-product-form" class="form">
+          <input type="text" id="ap-name" placeholder="Nome" required />
+          <input type="number" step="0.01" id="ap-price" placeholder="Preço" required />
+          <input type="number" id="ap-stock" placeholder="Estoque" required />
+          <input type="text" id="ap-image" placeholder="Imagem (caminho ou URL, ex.: imagens/ps5.jpg)" />
+          <button class="btn primary" type="submit">Adicionar</button>
+        </form>
+        <h3>Renomear produto</h3>
+        <form id="rename-product-form" class="form">
+          <select id="rn-id"></select>
+          <input type="text" id="rn-name" placeholder="Novo nome" required />
+          <div></div>
+          <button class="btn primary" type="submit">Renomear</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

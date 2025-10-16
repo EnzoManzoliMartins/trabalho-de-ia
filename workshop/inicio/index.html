@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop - Projetos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .project-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #64b5f6;
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .project-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+        }
+
+        .project-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #42a5f5, #1976d2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .project-link:hover {
+            background: linear-gradient(45deg, #1976d2, #0d47a1);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .project-card {
+                padding: 20px;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Workshop - Projetos</h1>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-number">01</div>
+                <h2 class="project-title">Portfólio Pessoal com IA</h2>
+                <p class="project-description">portifólio com projetos Pessoal.</p>
+                <a href="../paginas/Portfólio/index.html" class="project-link">Abrir</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">02</div>
+                <h2 class="project-title">Quiz Interativo</h2>
+                <p class="project-description">quiz com perguntas de pokemom e minecraft.</p>
+                <a href="../paginas/quiz/index.html" class="project-link">Abrir</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">03</div>
+                <h2 class="project-title">Dashboard Simples</h2>
+                <p class="project-description">Dashboard da mini loja.</p>
+                <a href="../paginas/Loja/dashboard.html" class="project-link">Abrir</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">04</div>
+                <h2 class="project-title">Agenda de Eventos</h2>
+                <p class="project-description">marque seus compraomissos aqui.</p>
+                <a href="../paginas/Agenda/agenda.html" class="project-link">Abrir</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">05</div>
+                <h2 class="project-title">Mini Loja Virtual</h2>
+                <p class="project-description">minha loja Pessoal com varios items.</p>
+                <a href="../paginas/Loja/index.html" class="project-link">Abrir</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Selecione um dos projeto para começar a explorar!</p>
+        </div>
+    </div>
+
+    <script>
+        // Adiciona efeitos interativos
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+
+        // Efeito de loading suave
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planet Timeline Dashboard</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <h1>Planet Timeline Dashboard</h1>
+        <div id="data-source-status" class="muted"></div>
+      </div>
+    </header>
+
+    <main class="container main">
+      <section class="card">
+        <h2>Filtros</h2>
+        <div id="planet-filters" class="filters"></div>
+      </section>
+
+      <section class="grid grid-4">
+        <div class="card kpi">
+          <div class="kpi-label">Eventos</div>
+          <div id="kpi-total" class="kpi-value">0</div>
+          <div class="kpi-sub">Total visível</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Período</div>
+          <div id="kpi-period" class="kpi-value small">—</div>
+          <div class="kpi-sub">Intervalo dos eventos</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Planetas visíveis</div>
+          <div id="kpi-planets" class="kpi-value">0</div>
+          <div class="kpi-sub">De 8 planetas</div>
+        </div>
+        <div class="card kpi kpi-flex">
+          <div>
+            <div class="kpi-label">Cobertura</div>
+            <div id="kpi-coverage" class="kpi-value">0%</div>
+            <div class="kpi-sub">% de planetas com eventos</div>
+          </div>
+          <div id="coverageGauge" class="gauge"></div>
+        </div>
+      </section>
+
+      <section class="grid grid-2-1">
+        <div class="card">
+          <div class="card-title">Eventos por ano</div>
+          <div id="eventsLineChart" class="chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Top planetas</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Planeta</th><th>Eventos</th></tr>
+              </thead>
+              <tbody id="top-planets-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <div class="card-title">Linha do tempo</div>
+          <div id="range-info" class="muted small"></div>
+        </div>
+        <div id="timelineChart" class="chart"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Eventos</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Data</th><th>Planeta</th><th>Título</th><th>Descrição</th></tr>
+            </thead>
+            <tbody id="events-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>

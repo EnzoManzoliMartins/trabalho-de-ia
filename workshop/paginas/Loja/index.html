@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha Loja</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Minha Loja</h1>
+    <nav>
+      <a href="dashboard.html" class="btn">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container main-grid">
+    <section>
+      <h2>Produtos</h2>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <aside id="cart" class="card">
+      <h3>Carrinho</h3>
+      <div id="cart-items" class="stack"></div>
+      <div class="cart-summary">
+        <span>Total:</span>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+      <button id="checkout-btn" class="btn primary">Finalizar compra</button>
+    </aside>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

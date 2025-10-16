@@ -1,0 +1,63 @@
+:root{
+  --bg:#0b1220; /* slate-950-ish */
+  --panel:#121a2b; /* slate-900-ish */
+  --border:#1e2940; /* slate-800-ish */
+  --text:#e5e7eb; /* light */
+  --muted:#93a3b8; /* slate-400 */
+  --accent:#3b82f6;
+  --good:#22c55e;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+}
+.container{max-width:1120px; margin:0 auto; padding:0 16px}
+.app-header{background:var(--panel); border-bottom:1px solid var(--border)}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 0}
+.header-inner h1{font-size:22px; margin:0}
+.muted{color:var(--muted)}
+.muted.small{font-size:12px}
+
+.main{display:block; padding:24px 0}
+.card{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px}
+.card-title{font-weight:600; margin-bottom:10px}
+.card-title-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+
+/* KPIs */
+.kpi-label{color:var(--muted); font-size:12px}
+.kpi-value{font-size:40px; font-weight:700; margin-top:6px}
+.kpi-value.small{font-size:20px}
+.kpi-sub{color:var(--muted); font-size:12px; margin-top:6px}
+.kpi-flex{display:flex; align-items:center; justify-content:space-between}
+.gauge{width:110px; height:110px}
+
+/* Grids */
+.grid{display:grid; gap:16px; margin-bottom:16px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2-1{grid-template-columns:2fr 1fr}
+@media (max-width:980px){.grid-2-1{grid-template-columns:1fr}}
+@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid-4{grid-template-columns:1fr}}
+
+/* Filters */
+.filters{display:flex; flex-wrap:wrap; gap:8px}
+.filters label{display:inline-flex; align-items:center; gap:8px; background:#1a2336; border:1px solid var(--border); padding:8px 10px; border-radius:8px; cursor:pointer}
+.filters input{accent-color:#cbd5e1}
+
+/* Table */
+.table-wrap{overflow:auto}
+.table{width:100%; border-collapse:collapse; font-size:14px}
+.table thead th{color:var(--muted); text-align:left; padding:8px 12px; border-bottom:1px solid var(--border)}
+.table tbody td{padding:8px 12px; border-bottom:1px solid var(--border); color:#cbd5e1}
+.table tbody tr:hover{background:#0f172a}
+
+/* Charts */
+.chart{min-height:240px}
+.svg-full{width:100%; height:100%}
+.axis text{fill:#cbd5e1; font-size:12px}
+.axis line, .axis path{stroke:var(--border)}
+.tick line{stroke:var(--border)}
+.gridline{stroke:#1f2a40}
+.dot{stroke:#020617; stroke-width:1}

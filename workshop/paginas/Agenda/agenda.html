@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Projetos - Agenda Gaming</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: url('imagem/6td9B_.gif') center center / cover no-repeat fixed;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            position: relative;
+        }
+        
+        /* Overlay escuro sobre o fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Header Navigation */
+        .nav-header {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-section {
+            text-align: center;
+        }
+        
+        .nav-title {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            text-transform: lowercase;
+        }
+        
+        .nav-items {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+.nav-item {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: white;
+        }
+        
+        /* Main Title */
+        .main-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .main-title h1 {
+            font-size: 48px;
+            font-weight: 300;
+            color: white;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .main-title .subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+        
+        /* Add Event Modal */
+        .add-event-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(59, 130, 246, 0.9);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .add-event-btn:hover {
+            background: rgba(59, 130, 246, 1);
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1001;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            color: white;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: rgba(59, 130, 246, 0.8);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Mapa e busca de local */
+        .map-group { margin-top: 10px; }
+        #mapSearch {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        #mapSearch:focus { outline: none; border-color: rgba(59,130,246,0.8); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+        .search-results {
+            display: none;
+            max-height: 180px;
+            overflow: auto;
+            background: rgba(20,20,20,0.7);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .search-results .item { padding: 8px 10px; cursor: pointer; color: rgba(255,255,255,0.85); }
+        .search-results .item:hover { background: rgba(255,255,255,0.08); }
+        .map {
+            height: 180px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.03);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-1px);
+        }
+        
+        /* Add event section compact */
+        .add-event-section {
+            background: rgba(20,20,20,0.25);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 12px;
+            z-index: 5;
+        }
+        .add-event-section h2 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+        .add-event-section form.form-compact {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) 320px;
+            gap: 14px;
+            align-items: start;
+        }
+        .left-col { display: grid; gap: 12px; }
+        .form-actions { display: flex; gap: 10px; justify-content: flex-end; }
+        
+        /* Events Grid */
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        
+        .event-card {
+            background: rgba(20, 20, 20, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Estado por status (borda colorida) */
+        .event-card { border-left: 4px solid rgba(255,255,255,0.08); }
+        .event-card.status-past { border-left-color: #EF4444; }
+        .event-card.status-today { border-left-color: #F59E0B; }
+        .event-card.status-soon { border-left-color: #3B82F6; }
+        .event-card.status-future { border-left-color: #10B981; }
+        .event-card.status-done { border-left-color: #6B7280; }
+        
+        .event-card.done { opacity: 0.85; }
+        .event-card.done .event-title { text-decoration: line-through; color: rgba(255,255,255,0.6); }
+        
+        .event-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-past { background: rgba(239,68,68,0.15); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.3); }
+        .badge-today { background: rgba(245,158,11,0.15); color: #FCD34D; border: 1px solid rgba(245,158,11,0.3); }
+        .badge-soon { background: rgba(59,130,246,0.15); color: #93C5FD; border: 1px solid rgba(59,130,246,0.3); }
+        .badge-future { background: rgba(16,185,129,0.15); color: #A7F3D0; border: 1px solid rgba(16,185,129,0.3); }
+        .badge-done { background: rgba(107,114,128,0.15); color: #D1D5DB; border: 1px solid rgba(107,114,128,0.3); }
+        
+        .event-meta { display: grid; gap: 6px; margin-bottom: 12px; }
+        .meta-line { color: rgba(255,255,255,0.85); font-size: 14px; }
+        .meta-line a { color: rgba(255,255,255,0.9); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.3); }
+        .meta-line a:hover { color: #fff; border-bottom-color: rgba(255,255,255,0.5); }
+        
+        .event-thumbnail {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .event-thumbnail.hollow {
+            background: linear-gradient(135deg, #4B0082, #2D1B69),
+                       url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%234B0082"/><circle cx="50" cy="50" r="20" fill="%2300FFFF" opacity="0.3"/></svg>');
+        }
+        
+        .event-thumbnail.minecraft {
+            background: linear-gradient(135deg, #228B22, #32CD32),
+                       url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23228B22"/><rect x="10" y="10" width="80" height="80" fill="%2332CD32" opacity="0.5"/></svg>');
+        }
+        
+        .event-thumbnail.outros {
+            background: linear-gradient(135deg, #FF6B35, #FF8E53);
+        }
+        
+        .event-content {
+            padding: 20px;
+        }
+        
+        .event-category {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .category-hollow {
+            background: rgba(75, 0, 130, 0.2);
+            color: #00FFFF;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .category-minecraft {
+            background: rgba(34, 139, 34, 0.2);
+            color: #90EE90;
+            border: 1px solid rgba(144, 238, 144, 0.3);
+        }
+        
+        .category-outros {
+            background: rgba(255, 107, 53, 0.2);
+            color: #FFB86C;
+            border: 1px solid rgba(255, 184, 108, 0.3);
+        }
+        
+        .event-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .event-date {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+        
+        .event-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .event-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .event-tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .event-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+        
+        .btn-done {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .btn-done:hover { background: rgba(16,185,129,0.3); }
+        
+        .btn-reopen {
+            background: rgba(107,114,128,0.25);
+            color: #E5E7EB;
+            border: 1px solid rgba(107,114,128,0.35);
+        }
+        .btn-reopen:hover { background: rgba(107,114,128,0.35); }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .btn-edit {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22C55E;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .btn-edit:hover {
+            background: rgba(34, 197, 94, 0.3);
+        }
+        
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            .events-container { grid-template-columns: 1fr; }
+            .add-event-btn { top: 20px; right: 20px; padding: 10px 16px; font-size: 12px; }
+            .add-event-section form.form-compact { grid-template-columns: 1fr; }
+            .map { height: 160px; }
+        }
+    </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Agenda de Eventos</h1>
+            <p class="subtitle">Organizando eventos para você</p>
+        </header>
+        
+        <div class="add-event-section">
+            <h2 style="margin-bottom: 20px; color: #fff; font-size: 1rem;">📅 Adicionar Novo evento</h2>
+            <form id="eventForm" class="form-compact">
+                <div class="left-col">
+                    <div class="form-group">
+                        <label for="eventTitle">Nome do evento</label>
+                        <input type="text" id="eventTitle" placeholder="nome do evento" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDate">Data:</label>
+                        <input type="datetime-local" id="eventDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventLocation">Local:</label>
+                        <input type="text" id="eventLocation" placeholder="onde vai acontecer" required>
+                        <input type="hidden" id="eventLat">
+                        <input type="hidden" id="eventLon">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDescription">Descrição do evento:</label>
+                        <textarea id="eventDescription" rows="3" placeholder="Descreva os detalhes do seu evento..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn">✨ marcar evento</button>
+                    </div>
+                </div>
+                
+                <div class="map-group">
+                    <input type="text" id="mapSearch" placeholder="Buscar no mapa (endereço, cidade, lugar)">
+                    <div id="searchResults" class="search-results"></div>
+                    <div id="map" class="map"></div>
+                </div>
+            </form>
+        </div>
+        
+        <div id="eventsContainer" class="events-container">
+            <div class="empty-state">
+                <h3>🏰 Nenhum evento encontrado</h3>
+                <p>Que tal marcar o primeiro agora?</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Easter egg -->
+    <div class="hollow-knight" onclick="playSound()">🗡️</div>
+    
+    <script>
+        class EventManager {
+            constructor() {
+                this.events = JSON.parse(localStorage.getItem('agendaEvents')) || [];
+                this.editingId = null;
+                this.init();
+            }
+            
+            init() {
+                this.renderEvents();
+                document.getElementById('eventForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSubmit();
+                });
+            }
+            
+            handleSubmit() {
+                const title = document.getElementById('eventTitle').value;
+                const date = document.getElementById('eventDate').value;
+                const locationAddress = document.getElementById('eventLocation').value;
+                const lat = parseFloat(document.getElementById('eventLat').value) || null;
+                const lon = parseFloat(document.getElementById('eventLon').value) || null;
+                const description = document.getElementById('eventDescription').value;
+                
+                const eventData = {
+                    id: this.editingId || Date.now(),
+                    title,
+                    date,
+                    location: { address: locationAddress, lat, lon },
+                    description,
+                    created: new Date().toISOString(),
+                    done: false
+                };
+                
+                if (this.editingId) {
+                    const index = this.events.findIndex(e => e.id === this.editingId);
+                    eventData.done = !!this.events[index].done;
+                    this.events[index] = eventData;
+                    this.editingId = null;
+                    document.querySelector('.btn[type="submit"]').textContent = '✨ marcar evento';
+                } else {
+                    this.events.push(eventData);
+                }
+                
+                this.saveEvents();
+                this.renderEvents();
+                document.getElementById('eventForm').reset();
+                
+                // Animação de sucesso
+                this.showNotification(this.editingId ? 'Evento atualizado!' : 'Evento criado com sucesso!', 'success');
+            }
+            
+            deleteEvent(id) {
+                if (confirm('Tem certeza que deseja deletar esta quest? 💀')) {
+                    this.events = this.events.filter(e => e.id !== id);
+                    this.saveEvents();
+                    this.renderEvents();
+                    this.showNotification('Quest removida!', 'error');
+                }
+            }
+            
+            editEvent(id) {
+                const event = this.events.find(e => e.id === id);
+                if (event) {
+                    document.getElementById('eventTitle').value = event.title;
+                    document.getElementById('eventDate').value = event.date;
+                    const loc = event.location;
+                    document.getElementById('eventLocation').value = typeof loc === 'string' ? loc : (loc?.address || '');
+                    document.getElementById('eventLat').value = (typeof loc === 'object' && loc && loc.lat) ? loc.lat : '';
+                    document.getElementById('eventLon').value = (typeof loc === 'object' && loc && loc.lon) ? loc.lon : '';
+                    document.getElementById('eventDescription').value = event.description;
+                    
+                    // Atualiza mapa com o local salvo
+                    const lat = parseFloat(document.getElementById('eventLat').value);
+                    const lon = parseFloat(document.getElementById('eventLon').value);
+                    if (!isNaN(lat) && !isNaN(lon)) {
+                        setMarker(lat, lon);
+                    }
+                    
+                    this.editingId = id;
+                    document.querySelector('.btn[type="submit"]').textContent = '🔄 Atualizar evento';
+                    
+                    // Scroll para o formulário
+                    document.querySelector('.add-event-section').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+            
+            toggleDone(id) {
+                const index = this.events.findIndex(e => e.id === id);
+                if (index !== -1) {
+                    this.events[index].done = !this.events[index].done;
+                    this.saveEvents();
+                    this.renderEvents();
+                }
+            }
+            
+            getStatus(dateString, done) {
+                if (done) return 'done';
+                const now = new Date();
+                const date = new Date(dateString);
+                const diff = date - now; // ms
+                const sameDay = date.toDateString() === now.toDateString();
+                if (diff < -5 * 60 * 1000) return 'past';
+                if (sameDay) return 'today';
+                if (diff <= 48 * 60 * 60 * 1000) return 'soon';
+                return 'future';
+            }
+            
+            getStatusLabel(status) {
+                return ({
+                    done: 'Concluído',
+                    past: 'Atrasado',
+                    today: 'Hoje',
+                    soon: 'Em breve',
+                    future: 'Futuro'
+                })[status] || 'Evento';
+            }
+            
+            saveEvents() {
+                localStorage.setItem('agendaEvents', JSON.stringify(this.events));
+            }
+            
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('pt-BR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+            
+            getCategoryClass(category) {
+                return `category-${category}`;
+            }
+            
+            getCategoryIcon(category) {
+                const icons = {
+                    hollow: '🗡️',
+                    minecraft: '⛏️',
+                    outros: '🌟'
+                };
+                return icons[category] || '📅';
+            }
+            
+            getLocationAddress(location) {
+                if (typeof location === 'string') return location;
+                if (!location) return 'Local não informado';
+                return location.address || 'Local não informado';
+            }
+            
+            getMapsUrl(location) {
+                if (location && typeof location === 'object' && location.lat && location.lon) {
+                    return `https://www.google.com/maps?q=${location.lat},${location.lon}`;
+                }
+                const addr = this.getLocationAddress(location);
+                return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+            }
+            
+            renderEvents() {
+                const container = document.getElementById('eventsContainer');
+                
+                if (this.events.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>🏰 Nenhuma quest encontrada</h3>
+                            <p>Que tal começar sua jornada criando sua primeira aventura?</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Ordenar: pendentes primeiro, depois concluídos; dentro do grupo por data crescente
+                const sortedEvents = [...this.events].sort((a, b) => {
+                    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+                    return new Date(a.date) - new Date(b.date);
+                });
+                
+                container.innerHTML = sortedEvents.map(event => {
+                    const status = this.getStatus(event.date, event.done);
+                    return `
+                    <div class="event-card status-${status} ${event.done ? 'done status-done' : ''}">
+                        <div class="event-content">
+                            <div class="event-header">
+                                <h3 class="event-title">${event.title}</h3>
+                                <span class="badge badge-${status}">${this.getStatusLabel(status)}</span>
+                            </div>
+                            <div class="event-meta">
+                                <div class="meta-line">📅 ${this.formatDate(event.date)}</div>
+                                <div class="meta-line">📍 <a href="${this.getMapsUrl(event.location)}" target="_blank" rel="noopener">${this.getLocationAddress(event.location)}</a></div>
+                            </div>
+                            <p class="event-description">${event.description || 'Sem descrição'}</p>
+                            <div class="event-actions">
+                                <button class="btn btn-small ${event.done ? 'btn-reopen' : 'btn-done'}" onclick="eventManager.toggleDone(${event.id})">
+                                    ${event.done ? 'Reabrir' : 'Concluir'}
+                                </button>
+                                <button class="btn btn-small btn-edit" onclick="eventManager.editEvent(${event.id})">✏️ Editar</button>
+                                <button class="btn btn-small btn-delete" onclick="eventManager.deleteEvent(${event.id})">🗑️ Deletar</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            
+            showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#4CAF50' : '#F44336'};
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 5px;
+                    font-family: 'Press Start 2P', monospace;
+                    font-size: 0.6rem;
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease;
+                `;
+                notification.textContent = message;
+                
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                    style.remove();
+                }, 3000);
+            }
+        }
+        
+        // Inicializar o gerenciador de eventos
+        const eventManager = new EventManager();
+        
+        // Leaflet Map + Busca (OpenStreetMap/Nominatim)
+        let map, marker;
+        function initMap() {
+            const mapEl = document.getElementById('map');
+            if (!mapEl || typeof L === 'undefined') return;
+            const defaultPos = [-23.5505, -46.6333];
+            map = L.map('map');
+            map.setView(defaultPos, 12);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+            map.on('click', (e) => setMarker(e.latlng.lat, e.latlng.lng));
+        }
+        
+        function setMarker(lat, lon) {
+            if (!map) return;
+            if (!marker) {
+                marker = L.marker([lat, lon], { draggable: true }).addTo(map);
+                marker.on('dragend', (e) => {
+                    const pos = e.target.getLatLng();
+                    document.getElementById('eventLat').value = pos.lat.toFixed(6);
+                    document.getElementById('eventLon').value = pos.lng.toFixed(6);
+                });
+            } else {
+                marker.setLatLng([lat, lon]);
+            }
+            map.setView([lat, lon], 14);
+            document.getElementById('eventLat').value = lat.toFixed(6);
+            document.getElementById('eventLon').value = lon.toFixed(6);
+        }
+        
+        function setupSearch() {
+            const input = document.getElementById('mapSearch');
+            const resultsEl = document.getElementById('searchResults');
+            if (!input) return;
+            const runSearch = debounce(async () => {
+                const q = input.value.trim();
+                if (q.length < 3) { resultsEl.style.display = 'none'; resultsEl.innerHTML = ''; return; }
+                const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}`;
+                const resp = await fetch(url, { headers: { 'Accept-Language': 'pt-BR' }});
+                const data = await resp.json();
+                if (!Array.isArray(data) || data.length === 0) { resultsEl.style.display='none'; resultsEl.innerHTML=''; return; }
+                resultsEl.innerHTML = data.slice(0,6).map(item => `
+                    <div class="item" data-lat="${item.lat}" data-lon="${item.lon}" data-name="${item.display_name.replace(/\"/g,'&quot;')}">
+                        ${item.display_name}
+                    </div>`).join('');
+                resultsEl.style.display = 'block';
+            }, 400);
+            input.addEventListener('input', runSearch);
+            resultsEl.addEventListener('click', (e) => {
+                const item = e.target.closest('.item');
+                if (!item) return;
+                const name = item.getAttribute('data-name');
+                const lat = parseFloat(item.getAttribute('data-lat'));
+                const lon = parseFloat(item.getAttribute('data-lon'));
+                document.getElementById('eventLocation').value = name;
+                setMarker(lat, lon);
+                resultsEl.style.display = 'none';
+                resultsEl.innerHTML = '';
+            });
+            document.addEventListener('click', (e) => {
+                if (!resultsEl.contains(e.target) && e.target !== input) {
+                    resultsEl.style.display = 'none';
+                }
+            });
+        }
+        
+        function debounce(fn, wait){ let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn.apply(this,args), wait); }; }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            setupSearch();
+        });
+        
+        // Easter egg - som do Hollow Knight
+        function playSound() {
+            // Criar um efeito visual quando clicado
+            const knight = document.querySelector('.hollow-knight');
+            knight.style.transform = 'scale(1.2) rotate(360deg)';
+            knight.style.transition = 'transform 0.5s ease';
+            
+            setTimeout(() => {
+                knight.style.transform = 'scale(1) rotate(0deg)';
+            }, 500);
+            
+            // Adicionar partículas temporárias
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.textContent = '✨';
+                    particle.style.cssText = `
+                        position: fixed;
+                        bottom: 60px;
+                        right: ${30 + Math.random() * 40}px;
+                        font-size: 20px;
+                        pointer-events: none;
+                        animation: particleFloat 2s ease-out forwards;
+                        z-index: 999;
+                    `;
+                    
+                    if (!document.querySelector('#particleStyle')) {
+                        const style = document.createElement('style');
+                        style.id = 'particleStyle';
+                        style.textContent = `
+                            @keyframes particleFloat {
+                                to {
+                                    transform: translateY(-100px);
+                                    opacity: 0;
+                                }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+                    
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 2000);
+                }, i * 100);
+            }
+        }
+        
+        // Adicionar evento de exemplo ao carregar a página pela primeira vez
+        if (!localStorage.getItem('agendaEvents')) {
+            const exampleEvents = [
+                {
+                    id: Date.now(),
+                    title: 'Batalha contra o Radiance',
+                    date: new Date(Date.now() + 86400000).toISOString().slice(0, 16),
+                    location: { address: 'Hallownest', lat: null, lon: null },
+                    description: 'Enfrentar o boss final em Hallownest. Não esquecer de equipar a Unbreakable Strength!',
+                    created: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 1,
+                    title: 'Construir castelo no End',
+                    date: new Date(Date.now() + 172800000).toISOString().slice(0, 16),
+                    location: { address: 'End (Minecraft)', lat: null, lon: null },
+                    description: 'Finalizar a construção do castelo na dimensão End. Materiais necessários: End Stone, Purple Glass.',
+                    created: new Date().toISOString()
+                }
+            ];
+            
+            localStorage.setItem('agendaEvents', JSON.stringify(exampleEvents));
+            eventManager.events = exampleEvents;
+            eventManager.renderEvents();
+        }
+    </script>
+</body>
+</html>
